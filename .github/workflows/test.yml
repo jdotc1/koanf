@@ -3,6 +3,10 @@ name: Run Tests
 # Triggers the workflow on push or pull request events
 on: [push, pull_request]
 
+# Test jobs do not require a write-capable GITHUB_TOKEN.
+permissions:
+  contents: read
+
 jobs:
   test:
     strategy:
@@ -14,6 +18,8 @@ jobs:
     name: Go ${{ matrix.go }} Tests
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
  
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -33,6 +39,8 @@ jobs:
     name: Race Detection Tests
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
  
       - name: Setup Go
         uses: actions/setup-go@v5
